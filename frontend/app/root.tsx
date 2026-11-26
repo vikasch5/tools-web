@@ -20,9 +20,7 @@ import { useEffect } from "react";
 import { ads } from "~/config/site";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
 import "./app.css";
 
 // Fonts are self-hosted (bundled from @fontsource), so no request goes to
@@ -30,7 +28,6 @@ import "./app.css";
 export const links: Route.LinksFunction = () => [
   // Font preloads
   { rel: "preload", href: geistLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-  { rel: "preload", href: bricolageLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   // Favicons
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

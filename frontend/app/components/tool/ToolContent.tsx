@@ -5,7 +5,6 @@ import {
   ChevronDown,
   CircleHelp,
   Info,
-  LayoutGrid,
   ListOrdered,
   Mail,
   ShieldCheck,
@@ -19,34 +18,27 @@ import { ToolCard } from "./ToolCard";
 
 type SectionId = "about" | "how-to" | "examples" | "reference" | "limitations" | "faq";
 
-function SectionTitle({ id, icon: Icon, title }: { id: SectionId | "related"; icon: LucideIcon; title: string }) {
+function SectionTitle({ id, title }: { id: SectionId | "related"; icon?: LucideIcon; title: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-fg">
-        <Icon aria-hidden size={19} strokeWidth={1.75} />
-      </span>
-      <h2 id={id} className="text-2xl font-semibold tracking-tight text-fg">
-        {title}
-      </h2>
-    </div>
+    <h2 id={id} className="text-h2 font-semibold text-fg">
+      {title}
+    </h2>
   );
 }
 
 function Section({
   id,
-  icon,
   title,
   children,
 }: {
   id: SectionId;
-  icon: LucideIcon;
   title: string;
   children: React.ReactNode;
 }) {
   return (
     <section aria-labelledby={id} className="scroll-mt-24">
-      <SectionTitle id={id} icon={icon} title={title} />
-      <div className="mt-6">{children}</div>
+      <SectionTitle id={id} title={title} />
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
@@ -54,13 +46,8 @@ function Section({
 /** Window-style code panel used by the before/after examples. */
 function CodeWindow({ label, tone, children }: { label: string; tone: "muted" | "accent"; children: string }) {
   return (
-    <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-      <div className="flex items-center gap-3 border-b border-border bg-surface-2/60 px-3.5 py-2.5">
-        <span aria-hidden className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-border-strong/40" />
-          <span className="size-2.5 rounded-full bg-border-strong/40" />
-          <span className="size-2.5 rounded-full bg-border-strong/40" />
-        </span>
+    <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="flex items-center gap-3 border-b border-border bg-surface-2/60 px-3.5 py-2">
         <span
           className={
             tone === "accent"
@@ -89,14 +76,13 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
     { id: "faq", icon: CircleHelp, label: "FAQ", show: tool.faq.length > 0 },
   ];
   const visible = sections.filter((s) => s.show);
-  const iconFor = (id: SectionId) => sections.find((s) => s.id === id)!.icon;
   const [lead, ...rest] = tool.overview;
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
       <div className="min-w-0 space-y-16">
         {lead && (
-          <Section id="about" icon={iconFor("about")} title={`About the ${tool.name}`}>
+          <Section id="about" title={`About ${tool.name}`}>
             <div className="max-w-3xl space-y-4 leading-relaxed text-fg-muted">
               <p className="text-lg leading-relaxed text-fg">{lead}</p>
               {rest.map((paragraph) => (
@@ -107,61 +93,67 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
         )}
 
         {tool.howTo.length > 0 && (
-          <Section id="how-to" icon={iconFor("how-to")} title={`How to use the ${tool.name}`}>
-            <ol className="relative max-w-3xl">
-              {tool.howTo.map((step, i) => {
-                const last = i === tool.howTo.length - 1;
-                return (
-                  <li key={step} className="relative flex gap-4 pb-6 last:pb-0">
-                    {!last && (
-                      <span aria-hidden className="absolute top-9 bottom-1 left-[1.0625rem] w-px bg-border" />
-                    )}
-                    <span className="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-sm font-semibold text-fg shadow-sm">
-                      {i + 1}
-                    </span>
-                    <p className="pt-1.5 leading-relaxed text-fg-muted">{step}</p>
-                  </li>
-                );
-              })}
+          <Section id="how-to" title={`How to use ${tool.name}`}>
+            <ol className="max-w-3xl space-y-3">
+              {tool.howTo.map((step, i) => (
+                <li key={step} className="flex gap-3.5">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-fg tabular-nums">
+                    {i + 1}
+                  </span>
+                  <p className="pt-0.5 leading-relaxed text-fg-muted">{step}</p>
+                </li>
+              ))}
             </ol>
           </Section>
         )}
 
         {tool.examples.length > 0 && (
-          <Section id="examples" icon={iconFor("examples")} title="Examples">
-            <div className="space-y-10">
-              {tool.examples.map((example, i) => (
-                <figure key={example.title}>
-                  <figcaption className="flex items-center gap-2.5 font-medium text-fg">
-                    <span className="inline-flex size-6 items-center justify-center rounded-md bg-accent text-xs font-semibold text-on-accent">
-                      {i + 1}
-                    </span>
-                    {example.title}
-                  </figcaption>
-                  <div className="relative mt-4 grid gap-4 md:grid-cols-2 md:gap-6">
-                    <CodeWindow label="Before" tone="muted">
-                      {example.input}
-                    </CodeWindow>
-                    <span
-                      aria-hidden
-                      className="absolute top-1/2 left-1/2 z-10 hidden size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-fg-muted shadow-md md:inline-flex"
-                    >
-                      <ArrowRight size={16} strokeWidth={2} />
-                    </span>
-                    <CodeWindow label="After" tone="accent">
-                      {example.output}
-                    </CodeWindow>
-                  </div>
-                </figure>
-              ))}
-            </div>
+          <Section id="examples" title="Examples">
+            {tool.workspace === "text" ? (
+              <div className="space-y-8">
+                {tool.examples.map((example) => (
+                  <figure key={example.title}>
+                    <figcaption className="font-medium text-fg">{example.title}</figcaption>
+                    <div className="mt-3 grid gap-3 md:grid-cols-2">
+                      <CodeWindow label="Input" tone="muted">
+                        {example.input}
+                      </CodeWindow>
+                      <CodeWindow label="Output" tone="accent">
+                        {example.output}
+                      </CodeWindow>
+                    </div>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div className="max-w-3xl overflow-x-auto rounded-lg border border-border bg-surface">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-surface-2/60 text-fg">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">Example</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Result</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border align-top">
+                    {tool.examples.map((example) => (
+                      <tr key={example.title}>
+                        <th scope="row" className="px-4 py-3 font-medium text-fg sm:w-2/5">
+                          {example.title}
+                        </th>
+                        <td className="px-4 py-3 whitespace-pre-line text-fg-muted tabular-nums">{example.output}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </Section>
         )}
 
         {tool.reference && (
-          <Section id="reference" icon={iconFor("reference")} title={tool.reference.title}>
+          <Section id="reference" title={tool.reference.title}>
             <p className="max-w-3xl leading-relaxed text-fg-muted">{tool.reference.intro}</p>
-            <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface shadow-sm">
+            <div className="mt-5 overflow-x-auto rounded-lg border border-border bg-surface">
               <table className="w-full min-w-[32rem] text-left text-sm">
                 <thead className="bg-surface-2/60 text-fg">
                   <tr>
@@ -193,14 +185,10 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
         )}
 
         {tool.limitations.length > 0 && (
-          <Section id="limitations" icon={iconFor("limitations")} title="Good to know">
-            <ul className="grid gap-3 sm:grid-cols-2">
+          <Section id="limitations" title="Good to know">
+            <ul className="max-w-3xl list-disc space-y-2 pl-5 leading-relaxed text-fg-muted marker:text-fg-subtle">
               {tool.limitations.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-fg-muted shadow-sm"
-                >
-                  <Info aria-hidden size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent-fg" />
+                <li key={item} className="pl-1">
                   {item}
                 </li>
               ))}
@@ -209,20 +197,20 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
         )}
 
         {tool.faq.length > 0 && (
-          <Section id="faq" icon={iconFor("faq")} title="Frequently asked questions">
-            <div className="space-y-3">
+          <Section id="faq" title="Frequently asked questions">
+            <div className="max-w-3xl divide-y divide-border border-y border-border">
               {tool.faq.map((item) => (
-                <details
-                  key={item.question}
-                  className="group rounded-xl border border-border bg-surface shadow-sm transition-colors open:border-border-strong/50"
-                >
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3.5 font-medium text-fg [&::-webkit-details-marker]:hidden">
+                <details key={item.question} className="group">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-fg hover:text-accent-fg [&::-webkit-details-marker]:hidden">
                     {item.question}
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-fg-muted transition-transform duration-200 group-open:rotate-180">
-                      <ChevronDown aria-hidden size={16} strokeWidth={2} />
-                    </span>
+                    <ChevronDown
+                      aria-hidden
+                      size={18}
+                      strokeWidth={2}
+                      className="shrink-0 text-fg-subtle transition-transform duration-200 group-open:rotate-180"
+                    />
                   </summary>
-                  <p className="max-w-3xl px-5 pb-5 leading-relaxed text-fg-muted">{item.answer}</p>
+                  <p className="pb-5 leading-relaxed text-fg-muted">{item.answer}</p>
                 </details>
               ))}
             </div>
@@ -231,17 +219,16 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
       </div>
 
       <aside className="hidden lg:block">
-        <div className="sticky top-24 space-y-4">
-          <nav aria-label="On this page" className="rounded-xl border border-border bg-surface p-4 shadow-sm">
-            <p className="px-2 text-sm font-semibold text-fg">On this page</p>
+        <div className="sticky top-24 space-y-5">
+          <nav aria-label="On this page" className="border-l border-border pl-4">
+            <p className="text-sm font-semibold text-fg">On this page</p>
             <ul className="mt-2 space-y-0.5">
-              {visible.map(({ id, icon: Icon, label }) => (
+              {visible.map(({ id, label }) => (
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="flex items-center gap-2.5 rounded-md px-2 py-2 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+                    className="block py-1.5 text-sm text-fg-muted transition-colors hover:text-fg"
                   >
-                    <Icon aria-hidden size={16} strokeWidth={1.75} className="shrink-0 text-fg-subtle" />
                     {label}
                   </a>
                 </li>
@@ -249,17 +236,18 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
             </ul>
           </nav>
 
-          <div className="relative overflow-hidden rounded-xl bg-accent p-5 text-on-accent">
-            <div aria-hidden className="absolute -top-12 -right-12 size-32 rounded-full bg-brand opacity-40 blur-2xl" />
-            <ShieldCheck aria-hidden size={22} strokeWidth={1.75} className="relative" />
-            <p className="relative mt-3 font-semibold">Private by design</p>
-            <p className="relative mt-1 text-sm leading-relaxed text-on-accent/80">
-              Everything runs in your browser. Your data is never uploaded or stored.
+          <div className="rounded-lg border border-border bg-surface p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold text-fg">
+              <ShieldCheck aria-hidden size={16} strokeWidth={1.75} className="text-success" />
+              Private by design
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+              This tool runs in your browser. Your files and text are never uploaded or stored.
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
-            <p className="font-semibold text-fg">Need a hand?</p>
+          <div className="rounded-lg border border-border bg-surface p-4">
+            <p className="text-sm font-semibold text-fg">Need a hand?</p>
             <p className="mt-1 text-sm leading-relaxed text-fg-muted">Read the help center or send us a message.</p>
             <div className="mt-4 flex flex-col gap-2">
               <Link
@@ -287,18 +275,12 @@ export function ToolContent({ tool }: { tool: ToolDefinition }) {
 export function RelatedTools({ tools }: { tools: Tool[] }) {
   if (tools.length === 0) return null;
   return (
-    <section
-      aria-labelledby="related"
-      className="rounded-xl border border-border bg-surface-2/50 p-6 sm:p-8 lg:p-10"
-    >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <SectionTitle id="related" icon={LayoutGrid} title="Related tools" />
-          <p className="mt-3 text-fg-muted">More tools that pair well with this one.</p>
-        </div>
+    <section aria-labelledby="related">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <SectionTitle id="related" title="Related tools" />
         <Link
           to="/tools"
-          className="group inline-flex h-10 shrink-0 items-center gap-1.5 self-start rounded-full border border-border bg-surface px-4 text-sm font-medium text-fg shadow-sm transition-colors hover:border-border-strong sm:self-auto"
+          className="group inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-medium text-accent-fg hover:underline hover:underline-offset-4 sm:self-auto"
         >
           Browse all tools
           <ArrowRight
@@ -309,7 +291,7 @@ export function RelatedTools({ tools }: { tools: Tool[] }) {
           />
         </Link>
       </div>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((tool) => (
           <li key={tool.slug}>
             <ToolCard tool={tool} />

@@ -88,11 +88,10 @@ export default function ToolsPage() {
 
   return (
     <>
-      <header className="relative overflow-hidden border-b border-border">
-        <div aria-hidden className="bg-dots absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_70%)]" />
-        <Container className="relative pt-6 pb-10 sm:pt-8 sm:pb-12">
+      <header className="border-b border-border bg-surface">
+        <Container className="pt-6 pb-10 sm:pt-8 sm:pb-12">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "All tools", path: "/tools" }]} />
-          <h1 className="mt-6 text-h1 font-bold text-fg">All tools</h1>
+          <h1 className="mt-5 text-h1 font-semibold text-fg">All tools</h1>
           <p className="mt-3 max-w-2xl text-lg text-fg-muted">
             {live.length} free tools that run in your browser. Search by name or by what you want to do.
           </p>
@@ -109,7 +108,7 @@ export default function ToolsPage() {
             <label htmlFor="tools-search" className="sr-only">
               Search tools
             </label>
-            <div className="flex h-14 items-center gap-2 rounded-xl border border-border bg-surface pr-2 pl-4 shadow-md transition-[border-color,box-shadow] focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/15">
+            <div className="flex h-14 items-center gap-2 rounded-lg border border-border-strong/70 bg-surface pr-2 pl-4 shadow-sm transition-[border-color,box-shadow] focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/15">
               <Search aria-hidden size={20} strokeWidth={1.75} className="shrink-0 text-fg-subtle" />
               <input
                 ref={inputRef}

@@ -256,3 +256,11 @@ Plan order: the remaining tools, then site pages, then batch 3 tools (one at a t
 - **Guides** (now 15; new topic "Health and everyday"): ideal weight for height chart, EMI by hand and in Excel, resize a photo to exact pixels, percentage of marks and CGPA, age on an exam cut-off date. Figures re-checked against the engines in `guides-batch-2.test.ts`.
 - Fixed: guide pages scrolled sideways on phones when they had a table (grid item without `min-w-0`).
 - Verified: typecheck, 353 tests, build; 27 pages at 375 px with no horizontal scroll, no 404s, no page errors; height converter and category pages checked by eye at 375 and 1280 px.
+
+### Professional redesign pass (26 Nov 2026)
+- Goal: stop the site reading as an AI template and put user jobs first. Removed gradient headline, glow blobs, dot backdrops, fake JSON preview, stats strip ("0 files uploaded"), eyebrow labels, hover lifts, "New" badges on every card and the JSON Formatter call-out.
+- Type and tokens: Geist for headings too (Bricolage dropped from the bundle), neutral greys instead of purple-tinted ones, smaller radii, solid indigo accent only.
+- Home: plain H1 that says what the site does, search, a "Common tasks" panel linking the indexable landing pages (PDF to 200 KB, IBPS photo, photo to 20 KB, tax regimes, home loan EMI, UPI QR), most-used tools ordered by demand (PDF, photo, India calculators before dev tools), a full category directory of text links (internal linking), guides, and a factual "files stay on your device / who makes it" block. New title and meta description.
+- Categories reordered (PDF, Image, Calculators, Text, Converters, Generators, Web design, Developer); stale descriptions fixed (Converters, Generators, Calculators, Image, Text) — these are also the category meta descriptions.
+- Tool pages: headings read "About Compress PDF" / "How to use Compress PDF" (was "About the …"); no icon tiles; widget examples shown as an Example → Result table instead of fake code windows (internal ids like "bank-photo" no longer shown); limitations as a list; FAQ as a ruled accordion; quiet sidebar.
+- Verified: typecheck, 353 tests, build; home, tool, category and about pages screenshotted at 1366 and 375 px, no horizontal scroll, no page errors.

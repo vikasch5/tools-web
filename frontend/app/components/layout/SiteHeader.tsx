@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
-import { ArrowRight } from "lucide-react";
 import { primaryNav } from "~/config/site";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
@@ -35,7 +34,7 @@ export function SiteHeader() {
   return (
     <header
       data-scrolled={scrolled || undefined}
-      className="sticky top-0 z-header border-b border-transparent bg-bg/80 backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-200 data-scrolled:border-border data-scrolled:shadow-sm"
+      className="sticky top-0 z-header border-b border-transparent bg-surface/90 backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-200 data-scrolled:border-border data-scrolled:shadow-sm"
     >
       <Container className="flex h-16 items-center gap-3">
         <Logo />
@@ -56,7 +55,7 @@ export function SiteHeader() {
             triggers={[
               {
                 className:
-                  "hidden h-9 w-52 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm text-fg-subtle shadow-sm transition-colors hover:border-border-strong hover:text-fg-muted md:flex xl:w-64",
+                  "hidden h-9 w-52 items-center gap-2 rounded-md border border-border bg-bg px-3 text-sm text-fg-subtle transition-colors hover:border-border-strong hover:text-fg-muted md:flex xl:w-64",
               },
               {
                 compact: true,
@@ -67,15 +66,9 @@ export function SiteHeader() {
           />
           <Link
             to="/tools"
-            className="group hidden h-9 shrink-0 items-center gap-1.5 rounded-lg bg-accent pr-3 pl-4 text-sm font-medium whitespace-nowrap text-on-accent transition-colors duration-150 hover:bg-accent-fg sm:inline-flex"
+            className="hidden h-9 shrink-0 items-center rounded-md bg-accent px-4 text-sm font-medium whitespace-nowrap text-on-accent transition-colors duration-150 hover:bg-accent-fg sm:inline-flex"
           >
             All tools
-            <ArrowRight
-              aria-hidden
-              size={15}
-              strokeWidth={2}
-              className="transition-transform duration-150 group-hover:translate-x-0.5"
-            />
           </Link>
           <MobileNav />
         </div>

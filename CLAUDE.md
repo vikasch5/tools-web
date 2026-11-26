@@ -15,7 +15,7 @@ No ESLint is configured.
 
 ## Conventions
 - Routing/rendering changes: read `frontend/.agents/skills/react-router/` (Framework Mode reference) first.
-- Colours, radii, shadows, spacing come from semantic tokens in `app/app.css` (bright neutral canvas, ink primary buttons, orange→pink brand gradient for highlights, coloured category tiles, rounded cards with soft shadows; Bricolage Grotesque + Geist + Geist Mono); no ad hoc hex values or one-off sizes in components.
+- Colours, radii, shadows, spacing come from semantic tokens in `app/app.css` (calm neutral canvas, one solid indigo accent, small coloured category tiles, flat cards with hairline borders; no gradient text, glows, dot backdrops or hover lifts; Geist + Geist Mono); no ad hoc hex values or one-off sizes in components.
 - Reuse `app/components/ui` and `layout` primitives; tools are composed from `ToolLayout` + panels, never bespoke pages.
 - Tool list: `app/data/tools.ts` (status live|soon). Working tools: definition in `app/tools/defs/`, registered in `app/tools/registry.ts`; processing runs client-side in the engine worker (`app/tools/engine/`). Published examples are tested against real engine output.
 - Every route exports `meta` via the shared `buildMeta()` helper (title, description, canonical, OG).

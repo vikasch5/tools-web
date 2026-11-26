@@ -132,7 +132,7 @@ export default function GuidePage({ loaderData }: Route.ComponentProps) {
             ]}
           />
           <p className="mt-6 text-xs font-medium tracking-wide text-fg-subtle uppercase">{guide.topic}</p>
-          <h1 className="mt-2 max-w-3xl text-h1 font-bold text-fg">{guide.title}</h1>
+          <h1 className="mt-2 max-w-3xl text-h1 font-semibold text-fg">{guide.title}</h1>
           <p className="mt-4 text-sm text-fg-subtle">
             By the {site.name} team · Updated <time dateTime={guide.updated}>{formatGuideDate(guide.updated)}</time>
           </p>

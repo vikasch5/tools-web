@@ -33,17 +33,8 @@ export type Category = {
   hue: CategoryHue;
 };
 
-/** Mock category registry. Order here is display order. */
+/** Category registry. Order here is display order: everyday jobs first. */
 export const categories: Category[] = [
-  {
-    slug: "developer-tools",
-    name: "Developer Tools",
-    shortName: "Developer",
-    description: "Format, minify, encode and decode JSON, CSS, JavaScript, HTML, SQL and more.",
-    icon: Braces,
-    code: "DEV",
-    hue: "dev",
-  },
   {
     slug: "pdf-tools",
     name: "PDF Tools",
@@ -57,16 +48,25 @@ export const categories: Category[] = [
     slug: "image-tools",
     name: "Image Tools",
     shortName: "Image",
-    description: "Resize, crop, compress and convert images and photos.",
+    description: "Resize, crop, compress and convert photos, including exact pixel and KB sizes for exam and PAN forms.",
     icon: Image,
     code: "IMG",
     hue: "image",
   },
   {
+    slug: "calculators",
+    name: "Calculators",
+    shortName: "Calculators",
+    description: "Income tax, GST, SIP, EMI, BMI, age and other everyday calculations, with Indian rules and rupee formatting.",
+    icon: Calculator,
+    code: "CLC",
+    hue: "calc",
+  },
+  {
     slug: "text-tools",
     name: "Text Tools",
     shortName: "Text",
-    description: "Count words, change case, clean up and compare text.",
+    description: "Count words and characters, test your typing speed, change case and compare two texts.",
     icon: Type,
     code: "TXT",
     hue: "text",
@@ -75,10 +75,19 @@ export const categories: Category[] = [
     slug: "converters",
     name: "Converters",
     shortName: "Converters",
-    description: "Convert CSV to JSON, and YAML to JSON and back.",
+    description: "Convert units of length, weight and land area, height in feet to cm, and CSV or YAML to JSON.",
     icon: ArrowLeftRight,
     code: "CNV",
     hue: "convert",
+  },
+  {
+    slug: "generators",
+    name: "Generators",
+    shortName: "Generators",
+    description: "Make UPI payment QR codes, rent receipts, strong passwords, UUIDs and placeholder text.",
+    icon: WandSparkles,
+    code: "GEN",
+    hue: "generate",
   },
   {
     slug: "web-design-tools",
@@ -90,22 +99,13 @@ export const categories: Category[] = [
     hue: "design",
   },
   {
-    slug: "generators",
-    name: "Generators",
-    shortName: "Generators",
-    description: "Generate UUIDs, strong passwords, QR codes and placeholder text.",
-    icon: WandSparkles,
-    code: "GEN",
-    hue: "generate",
-  },
-  {
-    slug: "calculators",
-    name: "Calculators",
-    shortName: "Calculators",
-    description: "Percentages, age, BMI, loan repayments and other everyday calculations.",
-    icon: Calculator,
-    code: "CLC",
-    hue: "calc",
+    slug: "developer-tools",
+    name: "Developer Tools",
+    shortName: "Developer",
+    description: "Format, minify, encode and decode JSON, CSS, JavaScript, HTML, SQL and more.",
+    icon: Braces,
+    code: "DEV",
+    hue: "dev",
   },
 ];
 

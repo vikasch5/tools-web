@@ -11,10 +11,10 @@ export function GuideCards({ guides, headingLevel = "h3" }: { guides: Guide[]; h
         <li key={guide.slug}>
           <Link
             to={guidePath(guide)}
-            className="group flex h-full flex-col rounded-xl border border-border bg-bg p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong/60 hover:bg-surface hover:shadow-md"
+            className="group flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent/60"
           >
-            <span className="text-xs font-medium tracking-wide text-fg-subtle uppercase">{guide.topic}</span>
-            <Heading className="mt-2 flex items-start justify-between gap-3 font-sans text-base font-semibold text-fg">
+            <span className="text-xs font-medium text-accent-fg">{guide.topic}</span>
+            <Heading className="mt-1.5 flex items-start justify-between gap-3 font-sans text-base leading-snug font-semibold text-fg group-hover:text-accent-fg">
               {guide.title}
               <ArrowUpRight
                 aria-hidden

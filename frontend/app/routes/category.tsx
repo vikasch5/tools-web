@@ -82,7 +82,7 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <header className="border-b border-border">
+      <header className="border-b border-border bg-surface">
         <Container className="pt-6 pb-10 sm:pt-8 sm:pb-14">
           <Breadcrumbs
             items={[
@@ -92,7 +92,7 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
           />
           <div className="mt-8 flex items-center gap-4">
             {icon && <CategoryIcon category={icon} size="lg" />}
-            <h1 className="text-h1 font-bold text-fg">{category.name}</h1>
+            <h1 className="text-h1 font-semibold text-fg">{category.name}</h1>
           </div>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-muted">{category.description}</p>
         </Container>
@@ -109,10 +109,10 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
                 <li key={tool.slug}>
                   <Link
                     to={toolPath(tool)}
-                    className="group flex h-full items-start justify-between gap-4 rounded-xl border border-border bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong/60 hover:shadow-md sm:p-6"
+                    className="group flex h-full items-start justify-between gap-4 rounded-lg border border-border bg-surface p-4 transition-colors hover:border-accent/60 sm:p-5"
                   >
                     <span>
-                      <span className="block font-display text-lg font-semibold tracking-tight text-fg">
+                      <span className="block font-medium text-fg group-hover:text-accent-fg">
                         {tool.name}
                       </span>
                       <span className="mt-1 block text-sm leading-relaxed text-fg-muted">{tool.description}</span>
@@ -186,7 +186,7 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
               <h2 id="choose-title" className="text-2xl font-semibold tracking-tight text-fg">
                 Which tool do I need?
               </h2>
-              <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface shadow-sm">
+              <ul className="mt-6 divide-y divide-border rounded-lg border border-border bg-surface">
                 {content.choose.map((item) => (
                   <li key={item.job} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
                     <span className="text-fg-muted">{item.job}</span>

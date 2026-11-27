@@ -1,11 +1,24 @@
 import { Link } from "react-router";
-import { ArrowRight, ChevronRight, ShieldCheck, UserRound } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  GraduationCap,
+  IndianRupee,
+  MousePointerClick,
+  ShieldCheck,
+  Upload,
+  UserRound,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import type { Route } from "./+types/home";
 import { Container } from "~/components/layout/Container";
 import { SectionHeading } from "~/components/layout/SectionHeading";
 import { HeroSearch } from "~/components/home/HeroSearch";
+import { ToolBrowser } from "~/components/home/ToolBrowser";
 import { CategoryIcon } from "~/components/ui/CategoryIcon";
-import { categories, categoryPath } from "~/data/categories";
+import { categories } from "~/data/categories";
+import { toolIcon } from "~/data/tool-icons";
 import { liveTools, searchableTools, toolPath, type Tool } from "~/data/tools";
 import { site } from "~/config/site";
 import { buildMeta } from "~/lib/seo";
@@ -25,18 +38,8 @@ const bySlug = new Map(searchableTools.map((t) => [t.slug, t]));
 const pick = (slugs: string[]) => slugs.map((slug) => bySlug.get(slug)).filter((t): t is Tool => t !== undefined);
 const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));
 
-/** The jobs most visitors arrive with, each linked to the page set up for it. */
-const quickTasks: { label: string; slug: string }[] = [
-  { label: "Compress a PDF under 200 KB", slug: "compress-pdf-to-200kb" },
-  { label: "Photo and signature for IBPS / SBI", slug: "ibps-photo-signature-resizer" },
-  { label: "Reduce a photo to 20 KB", slug: "compress-image-to-20kb" },
-  { label: "New vs old tax regime, FY 2026-27", slug: "income-tax-calculator" },
-  { label: "Home loan EMI and prepayment", slug: "home-loan-emi-calculator" },
-  { label: "UPI payment QR for your shop", slug: "upi-qr-code-generator" },
-];
-
 /** Ordered by what people use most, not by when the tool was built. */
-const mostUsed = pick([
+const popular = pick([
   "compress-pdf",
   "merge-pdf",
   "image-to-pdf",
@@ -51,190 +54,251 @@ const mostUsed = pick([
   "bmi-calculator",
 ]);
 
-const perCategory = 6;
+/** Quick links under the search box: the jobs most visitors arrive with. */
+const quickTasks: { label: string; slug: string }[] = [
+  { label: "PDF under 200 KB", slug: "compress-pdf-to-200kb" },
+  { label: "Photo to 20 KB", slug: "compress-image-to-20kb" },
+  { label: "IBPS / SBI photo", slug: "ibps-photo-signature-resizer" },
+  { label: "Income tax 2026-27", slug: "income-tax-calculator" },
+  { label: "Home loan EMI", slug: "home-loan-emi-calculator" },
+];
+
+/** Decorative tiles floating around the hero on wide screens. */
+const floating: { slug: string; className: string }[] = [
+  { slug: "compress-pdf", className: "top-16 left-[6%] -rotate-6" },
+  { slug: "crop-image", className: "top-52 left-[12%] rotate-3" },
+  { slug: "qr-code-generator", className: "bottom-14 left-[5%] rotate-6" },
+  { slug: "merge-pdf", className: "top-20 right-[7%] rotate-6" },
+  { slug: "sip-calculator", className: "top-56 right-[13%] -rotate-3" },
+  { slug: "exam-photo-resizer", className: "bottom-16 right-[5%] -rotate-6" },
+];
+
+const collections: { title: string; text: string; icon: LucideIcon; tone: string; slugs: string[] }[] = [
+  {
+    title: "For exam and government forms",
+    text: "Exact pixel and KB sizes for photos, signatures and PDFs, so the upload is accepted the first time.",
+    icon: GraduationCap,
+    tone: "bg-cat-image-soft text-cat-image",
+    slugs: [
+      "exam-photo-resizer",
+      "ibps-photo-signature-resizer",
+      "upsc-photo-resizer",
+      "pan-card-photo-resizer",
+      "signature-resizer",
+      "compress-pdf-to-200kb",
+    ],
+  },
+  {
+    title: "For tax, salary and savings",
+    text: "Indian rules and rupee formatting: compare tax regimes, claim HRA, plan SIPs and check loan EMIs.",
+    icon: IndianRupee,
+    tone: "bg-cat-calc-soft text-cat-calc",
+    slugs: [
+      "income-tax-calculator",
+      "hra-calculator",
+      "gst-calculator",
+      "sip-calculator",
+      "home-loan-emi-calculator",
+      "rent-receipt-generator",
+    ],
+  },
+];
+
+const steps: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: MousePointerClick, title: "Pick a tool", text: "Search or browse. Every tool opens straight away, with no account." },
+  { icon: Upload, title: "Add your file or numbers", text: "Drop a file, paste text or type values. It stays in your browser." },
+  { icon: Download, title: "Download the result", text: "Check the preview, then save it. Nothing is kept after you close the tab." },
+];
+
+function FloatingTile({ slug, className }: { slug: string; className: string }) {
+  const tool = bySlug.get(slug);
+  const category = tool && categoryBySlug.get(tool.category);
+  if (!tool || !category) return null;
+  return (
+    <span className={`absolute rounded-2xl bg-surface p-2 shadow-lg ring-1 ring-border ${className}`}>
+      <CategoryIcon category={category} icon={toolIcon(tool)} tone="solid" size="lg" />
+    </span>
+  );
+}
 
 export default function Home() {
   const tasks = quickTasks
     .map((task) => ({ ...task, tool: bySlug.get(task.slug) }))
-    .filter((task) => task.tool !== undefined);
+    .filter((task): task is typeof task & { tool: Tool } => task.tool !== undefined);
 
   return (
     <>
-      {/* Hero: say what the site does, then get out of the way. */}
-      <section aria-labelledby="hero-title" className="border-b border-border bg-surface">
-        <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 lg:py-20">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-fg-muted">
-              {liveTools.length} free tools · No sign-up · Files stay on your device
-            </p>
-            <h1 id="hero-title" className="mt-4 text-hero font-semibold text-fg">
-              Free online tools for PDFs, photos and everyday calculations
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-fg-muted">
-              Compress a PDF for an upload form, resize a photo to an exact KB size, or work out your
-              income tax and EMI. Every tool runs in your browser, so nothing you open is uploaded.
-            </p>
-            <div className="mt-8">
-              <HeroSearch />
-            </div>
-          </div>
+      {/* Hero */}
+      <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-border bg-wash">
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+          {floating.map((f) => (
+            <FloatingTile key={f.slug} {...f} />
+          ))}
+        </div>
 
-          <nav aria-labelledby="tasks-title" className="self-start rounded-xl border border-border bg-bg p-2">
-            <h2 id="tasks-title" className="px-3 pt-2 pb-1 font-sans text-sm font-semibold text-fg">
-              Common tasks
-            </h2>
-            <ul>
-              {tasks.map(({ label, tool }) => (
-                <li key={label}>
-                  <Link
-                    to={toolPath(tool!)}
-                    className="group flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-[0.9375rem] text-fg transition-colors hover:bg-surface"
-                  >
-                    {label}
-                    <ChevronRight
-                      aria-hidden
-                      size={16}
-                      strokeWidth={2}
-                      className="shrink-0 text-fg-subtle transition-colors group-hover:text-accent-fg"
-                    />
-                  </Link>
-                </li>
-              ))}
+        <Container className="relative py-14 text-center sm:py-20 lg:py-24">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs text-fg-muted shadow-sm sm:text-sm">
+            <ShieldCheck aria-hidden size={16} strokeWidth={2} className="text-success" />
+            <span className="max-sm:hidden">{liveTools.length} free tools · </span>No sign-up · Files never leave your device
+          </p>
+          <h1 id="hero-title" className="mx-auto mt-6 max-w-3xl text-hero font-bold text-fg">
+            Free online tools for <span className="text-accent-fg">PDFs, photos</span> and everyday calculations
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-fg-muted">
+            Compress a PDF for an upload form, resize a photo to an exact KB size, or work out your income tax
+            and EMI, all in your browser.
+          </p>
+          <div className="mx-auto mt-8 max-w-2xl text-left">
+            <HeroSearch />
+          </div>
+          <nav aria-label="Quick tasks" className="mx-auto mt-5 max-w-3xl">
+            <ul className="flex flex-wrap justify-center gap-2">
+              {tasks.map(({ label, tool }) => {
+                const category = categoryBySlug.get(tool.category)!;
+                const Icon = toolIcon(tool);
+                return (
+                  <li key={label}>
+                    <Link
+                      to={toolPath(tool)}
+                      className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm text-fg shadow-sm transition-colors hover:border-border-strong pointer-coarse:h-11"
+                    >
+                      <CategoryIcon category={category} icon={Icon} size="sm" className="-ml-2 size-6 rounded-full" />
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         </Container>
       </section>
 
-      {/* Most used */}
-      <section aria-labelledby="popular-title">
-        <Container className="py-14 sm:py-16">
-          <SectionHeading
-            id="popular-title"
-            title="Most used tools"
-            action={{ label: `All ${liveTools.length} tools`, to: "/tools" }}
-          />
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {mostUsed.map((tool) => {
-              const category = categoryBySlug.get(tool.category);
-              return (
-                <li key={tool.slug}>
-                  <Link
-                    to={toolPath(tool)}
-                    className="group flex h-full items-start gap-3.5 rounded-lg border border-border bg-surface p-4 transition-colors hover:border-accent/60"
-                  >
-                    {category && <CategoryIcon category={category} size="sm" className="mt-0.5" />}
-                    <span className="min-w-0">
-                      <span className="block font-medium text-fg group-hover:text-accent-fg">{tool.name}</span>
-                      <span className="mt-0.5 block text-sm leading-snug text-fg-muted">{tool.description}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
-
-      {/* Directory: every category with its tools as plain links. */}
-      <section aria-labelledby="categories-title" className="border-y border-border bg-surface">
-        <Container className="py-14 sm:py-16">
-          <SectionHeading
-            id="categories-title"
-            title="Browse tools by category"
-            description="Everything on the site, grouped by the job it does."
-          />
-          <div className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category) => {
-              // Most-used tools first so the short list shows what people come for.
-              const list = liveTools
-                .filter((t) => t.category === category.slug)
-                .sort((a, b) => Number(b.popular ?? false) - Number(a.popular ?? false));
-              if (list.length === 0) return null;
-              return (
-                <section key={category.slug} aria-labelledby={`cat-${category.slug}`}>
-                  <h3 id={`cat-${category.slug}`} className="flex items-center gap-2.5">
-                    <CategoryIcon category={category} size="sm" />
-                    <Link
-                      to={categoryPath(category.slug)}
-                      className="font-sans text-base font-semibold text-fg hover:text-accent-fg"
-                    >
-                      {category.name}
-                    </Link>
-                  </h3>
-                  <ul className="mt-4 space-y-0.5 border-l border-border pl-4">
-                    {list.slice(0, perCategory).map((tool) => (
-                      <li key={tool.slug}>
-                        <Link
-                          to={toolPath(tool)}
-                          className="inline-flex min-h-8 items-center text-[0.9375rem] text-fg-muted transition-colors hover:text-fg hover:underline hover:underline-offset-4 pointer-coarse:min-h-10"
-                        >
-                          {tool.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  {list.length > perCategory && (
-                    <Link
-                      to={categoryPath(category.slug)}
-                      className="mt-3 inline-flex items-center gap-1 pl-4 text-sm font-medium text-accent-fg hover:underline hover:underline-offset-4"
-                    >
-                      See all {list.length}<span className="sr-only"> {category.name}</span>
-                      <ArrowRight aria-hidden size={14} strokeWidth={2} />
-                    </Link>
-                  )}
-                </section>
-              );
-            })}
+      {/* Tools */}
+      <section aria-labelledby="tools-title">
+        <Container className="py-14 sm:py-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="tools-title" className="text-h2 font-bold text-fg">
+              Pick a tool
+            </h2>
+            <p className="mt-2 text-fg-muted">Filter by what you are working on. Each one opens ready to use.</p>
+          </div>
+          <div className="mt-8">
+            <ToolBrowser popular={popular} />
           </div>
         </Container>
       </section>
 
+      {/* Collections */}
+      <section aria-label="Popular in India" className="border-y border-border bg-surface">
+        <Container className="grid gap-6 py-14 sm:py-16 lg:grid-cols-2">
+          {collections.map(({ title, text, icon: Icon, tone, slugs }) => (
+            <div key={title} className="rounded-2xl border border-border bg-bg p-6 sm:p-8">
+              <span className={`inline-flex size-12 items-center justify-center rounded-xl ${tone}`}>
+                <Icon aria-hidden size={24} strokeWidth={1.75} />
+              </span>
+              <h2 className="mt-5 text-xl font-bold text-fg">{title}</h2>
+              <p className="mt-2 leading-relaxed text-fg-muted">{text}</p>
+              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                {pick(slugs).map((tool) => {
+                  const category = categoryBySlug.get(tool.category)!;
+                  return (
+                    <li key={tool.slug}>
+                      <Link
+                        to={toolPath(tool)}
+                        className="group flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm font-medium text-fg transition-colors hover:border-border-strong"
+                      >
+                        <CategoryIcon category={category} icon={toolIcon(tool)} size="sm" />
+                        <span className="min-w-0 flex-1">{tool.name}</span>
+                        <ArrowRight
+                          aria-hidden
+                          size={15}
+                          strokeWidth={2}
+                          className="shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </Container>
+      </section>
+
+      {/* How it works */}
+      <section aria-labelledby="how-title">
+        <Container className="py-14 sm:py-20">
+          <h2 id="how-title" className="text-center text-h2 font-bold text-fg">
+            How it works
+          </h2>
+          <ol className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
+            {steps.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="relative rounded-2xl border border-border bg-surface p-6 text-center shadow-sm">
+                <span className="absolute top-4 left-4 text-sm font-semibold text-fg-subtle tabular-nums">{i + 1}</span>
+                <span className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
+                  <Icon aria-hidden size={26} strokeWidth={1.75} />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-fg">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
       {/* Guides */}
-      <section aria-labelledby="guides-title">
-        <Container className="py-14 sm:py-16">
+      <section aria-labelledby="guides-title" className="border-t border-border bg-surface">
+        <Container className="py-14 sm:py-20">
           <SectionHeading
             id="guides-title"
             title="Guides"
             description="Form size limits, tax regimes, HRA, GST and loans, explained with worked examples."
             action={{ label: "All guides", to: "/guides" }}
           />
-          <div className="mt-6">
+          <div className="mt-8">
             <GuideCards guides={guides.slice(0, 4)} />
           </div>
         </Container>
       </section>
 
-      {/* How it works and who is behind it: plain facts, no slogans. */}
-      <section aria-label={`About ${site.name}`} className="border-t border-border bg-surface">
-        <Container className="grid gap-10 py-14 sm:py-16 md:grid-cols-2 md:gap-16">
-          <div>
-            <h2 className="flex items-center gap-2.5 font-sans text-lg font-semibold text-fg">
-              <ShieldCheck aria-hidden size={20} strokeWidth={1.75} className="text-accent-fg" />
-              Your files stay on your device
-            </h2>
-            <p className="mt-3 leading-relaxed text-fg-muted">
-              PDFs, photos and text are processed inside your browser with open-source libraries such as
-              pdf-lib, PDF.js, Prettier and Terser. Nothing you open is sent to a server or stored, and
-              there is no account to create.
-            </p>
-          </div>
-          <div>
-            <h2 className="flex items-center gap-2.5 font-sans text-lg font-semibold text-fg">
-              <UserRound aria-hidden size={20} strokeWidth={1.75} className="text-accent-fg" />
-              Who makes {site.name}
-            </h2>
-            <p className="mt-3 leading-relaxed text-fg-muted">
-              {site.name} is built and maintained by {site.owner} in {site.country}. Tax rates, GST slabs and
-              exam form sizes are checked against published sources, and every guide shows when it was last
-              updated.{" "}
-              <Link to="/about" className="font-medium text-fg underline underline-offset-4 hover:decoration-accent">
-                About the site
-              </Link>{" "}
-              ·{" "}
-              <Link to="/contact" className="font-medium text-fg underline underline-offset-4 hover:decoration-accent">
-                Report a problem
-              </Link>
-            </p>
+      {/* Trust: plain facts on a dark band */}
+      <section aria-label={`About ${site.name}`} className="bg-fg text-bg">
+        <Container className="grid gap-10 py-14 sm:py-16 md:grid-cols-3 md:gap-12">
+          {[
+            {
+              icon: ShieldCheck,
+              title: "Your files stay on your device",
+              text: "PDFs, photos and text are processed in your browser with open-source libraries such as pdf-lib, PDF.js and Prettier. Nothing is uploaded or stored.",
+            },
+            {
+              icon: Zap,
+              title: "No account, no daily limits",
+              text: "There is nothing to sign up for and no cap on how many times you use a tool. Open it, use it, close the tab.",
+            },
+            {
+              icon: UserRound,
+              title: `Who makes ${site.name}`,
+              text: `Built and maintained by ${site.owner} in ${site.country}. Tax rates, GST slabs and form sizes are checked against published sources.`,
+            },
+          ].map(({ icon: Icon, title, text }) => (
+            <div key={title}>
+              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-bg/10">
+                <Icon aria-hidden size={22} strokeWidth={1.75} />
+              </span>
+              <h2 className="mt-4 font-sans text-lg font-semibold">{title}</h2>
+              <p className="mt-2 leading-relaxed text-bg/75">{text}</p>
+            </div>
+          ))}
+        </Container>
+        <Container className="flex flex-wrap items-center justify-between gap-4 border-t border-bg/15 py-6 text-sm text-bg/75">
+          <p>Found a mistake or want a tool added? Tell us and it goes on the list.</p>
+          <div className="flex gap-5">
+            <Link to="/about" className="font-medium text-bg underline-offset-4 hover:underline">
+              About the site
+            </Link>
+            <Link to="/contact" className="font-medium text-bg underline-offset-4 hover:underline">
+              Contact
+            </Link>
           </div>
         </Container>
       </section>

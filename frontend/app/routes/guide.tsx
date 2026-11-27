@@ -122,7 +122,7 @@ export default function GuidePage({ loaderData }: Route.ComponentProps) {
 
   return (
     <article>
-      <header className="border-b border-border">
+      <header className="border-b border-border bg-wash">
         <Container className="pt-6 pb-10 sm:pt-8 sm:pb-12">
           <Breadcrumbs
             items={[

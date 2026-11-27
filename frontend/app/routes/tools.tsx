@@ -88,10 +88,10 @@ export default function ToolsPage() {
 
   return (
     <>
-      <header className="border-b border-border bg-surface">
+      <header className="border-b border-border bg-wash">
         <Container className="pt-6 pb-10 sm:pt-8 sm:pb-12">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "All tools", path: "/tools" }]} />
-          <h1 className="mt-5 text-h1 font-semibold text-fg">All tools</h1>
+          <h1 className="mt-5 text-hero font-bold text-fg">All tools</h1>
           <p className="mt-3 max-w-2xl text-lg text-fg-muted">
             {live.length} free tools that run in your browser. Search by name or by what you want to do.
           </p>
@@ -155,12 +155,12 @@ export default function ToolsPage() {
                       className={cn(
                         "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors pointer-coarse:h-11",
                         category === c.slug
-                          ? "border-accent bg-accent text-on-accent"
+                          ? "border-fg bg-fg text-bg"
                           : "border-border bg-surface text-fg-muted hover:border-border-strong hover:text-fg",
                       )}
                     >
                       {c.name}
-                      <span className={cn("font-mono text-xs", category === c.slug ? "text-on-accent/70" : "text-fg-subtle")}>{c.count}</span>
+                      <span className={cn("font-mono text-xs", category === c.slug ? "text-bg/70" : "text-fg-subtle")}>{c.count}</span>
                     </Link>
                   </li>
                 ),
@@ -205,7 +205,7 @@ export default function ToolsPage() {
               </ul>
             </div>
           ) : searching || category ? (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {results.map((tool) => (
                 <li key={tool.slug}>
                   <ToolCard tool={tool} />
@@ -220,7 +220,7 @@ export default function ToolsPage() {
                 return (
                   <section key={c.slug} aria-labelledby={`cat-${c.slug}`}>
                     <div className="flex items-center gap-3">
-                      <CategoryIcon category={c} size="sm" />
+                      <CategoryIcon category={c} size="md" />
                       <h2 id={`cat-${c.slug}`} className="text-xl font-semibold tracking-tight text-fg">
                         <Link to={categoryPath(c.slug)} className="hover:underline">
                           {c.name}
@@ -228,7 +228,7 @@ export default function ToolsPage() {
                       </h2>
                       <span className="font-mono text-xs text-fg-subtle">{list.length}</span>
                     </div>
-                    <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                       {list.map((tool) => (
                         <li key={tool.slug}>
                           <ToolCard tool={tool} />

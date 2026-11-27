@@ -264,3 +264,12 @@ Plan order: the remaining tools, then site pages, then batch 3 tools (one at a t
 - Categories reordered (PDF, Image, Calculators, Text, Converters, Generators, Web design, Developer); stale descriptions fixed (Converters, Generators, Calculators, Image, Text) — these are also the category meta descriptions.
 - Tool pages: headings read "About Compress PDF" / "How to use Compress PDF" (was "About the …"); no icon tiles; widget examples shown as an Example → Result table instead of fake code windows (internal ids like "bank-photo" no longer shown); limitations as a list; FAQ as a ruled accordion; quiet sidebar.
 - Verified: typecheck, 353 tests, build; home, tool, category and about pages screenshotted at 1366 and 375 px, no horizontal scroll, no page errors.
+
+### Visual redesign after competitor review (26 Nov 2026)
+- References: iLovePDF (filter tabs above a grid of every tool, one icon per tool, centred tool header with one big button) and Smallpdf (bold hero with illustration).
+- `data/tool-icons.ts`: a lucide icon per tool (landing pages borrow their tool's icon, unknown tools fall back to the category icon). `CategoryIcon` gained `tone="solid"`, `icon` override and an `xl` size; `hueVar` feeds the header tint.
+- `ToolCard` is now the single tile used on home, /tools, category pages and related tools: solid colour icon, name, two-line description, category-coloured hover border. 2 columns on phones (name only), 3 on tablets, 4 on desktop.
+- Home: tinted hero with floating tool tiles (xl screens), quick-task chips with icons, `ToolBrowser` filter tabs (Popular, All, each category; all tiles in the server HTML, tabs only hide them), "For exam forms" and "For tax and savings" collections, How it works, guides, dark trust band.
+- Tool and category pages: centred header on a soft wash in the category colour with a solid icon; the file drop zone has a large accent button.
+- Category colours: calculators orange (#c2410c), text slate, image a darker green, so no two neighbours look alike. Added `--radius-2xl`.
+- Verified: typecheck, 353 tests, build; home, /tools, category, tool, about and guides pages screenshotted at 1440 and 390 px, no horizontal scroll, no page errors.

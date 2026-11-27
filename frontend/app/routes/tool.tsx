@@ -1,5 +1,7 @@
 import { data } from "react-router";
-import { ShieldCheck } from "lucide-react";
+import { Check } from "lucide-react";
+import { CategoryIcon, hueVar } from "~/components/ui/CategoryIcon";
+import { toolIcon } from "~/data/tool-icons";
 import type { Route } from "./+types/tool";
 import { Container } from "~/components/layout/Container";
 import { Breadcrumbs } from "~/components/layout/Breadcrumbs";
@@ -92,11 +94,15 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export default function ToolPage({ loaderData }: Route.ComponentProps) {
   const { tool, category, related, guides } = loaderData;
+  const categoryInfo = categories.find((c) => c.slug === category.slug);
+  const washStyle = categoryInfo
+    ? ({ "--wash": hueVar[categoryInfo.hue], "--wash-2": hueVar[categoryInfo.hue] } as React.CSSProperties)
+    : undefined;
 
   return (
     <article>
-      <header className="border-b border-border bg-surface">
-        <Container className="py-4 sm:py-5">
+      <header className="border-b border-border bg-wash" style={washStyle}>
+        <Container className="pt-4 pb-8 sm:pt-5 sm:pb-10">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },
@@ -104,22 +110,31 @@ export default function ToolPage({ loaderData }: Route.ComponentProps) {
               { name: tool.name, path: toolPath(tool) },
             ]}
           />
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-            <div className="min-w-0">
-              <h1 className="text-[clamp(1.5rem,1.3rem+0.6vw,1.875rem)] leading-tight font-semibold tracking-tight text-fg">
-                {tool.name}
-              </h1>
-              <p className="mt-1 max-w-3xl text-[0.9375rem] leading-relaxed text-fg-muted">{tool.description}</p>
-            </div>
-            <p className="inline-flex shrink-0 items-center gap-1.5 text-xs text-fg-subtle">
-              <ShieldCheck aria-hidden size={14} strokeWidth={1.75} />
-              Runs in your browser. Nothing is uploaded.
-            </p>
+          <div className="mx-auto mt-5 max-w-3xl text-center sm:mt-6">
+            {categoryInfo && (
+              <CategoryIcon
+                category={categoryInfo}
+                icon={toolIcon({ slug: tool.slug, category: category.slug })}
+                tone="solid"
+                size="lg"
+                className="sm:size-14 sm:rounded-2xl"
+              />
+            )}
+            <h1 className="mt-4 text-h1 font-bold text-fg">{tool.name}</h1>
+            <p className="mx-auto mt-2 max-w-2xl leading-relaxed text-fg-muted sm:text-lg">{tool.description}</p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-fg-muted">
+              {["Free", "No sign-up", "Runs in your browser"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-1.5">
+                  <Check aria-hidden size={15} strokeWidth={2.5} className="text-success" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </header>
 
-      <Container className="py-4 sm:py-5">
+      <Container className="-mt-4 py-4 sm:-mt-5 sm:py-5">
         {tool.workspace === "text" ? (
           <ToolWorkspace
             tool={{

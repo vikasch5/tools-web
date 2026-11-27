@@ -63,20 +63,26 @@ export function FileDrop({
       }}
       className={cn(
         "flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed text-center transition-colors",
-        compact ? "px-4 py-5 sm:flex-row sm:text-left" : "px-6 py-12",
-        dragging ? "border-accent bg-accent-soft" : "border-border bg-bg",
+        compact ? "px-4 py-5 sm:flex-row sm:text-left" : "gap-4 px-6 py-14 sm:py-16",
+        dragging ? "border-accent bg-accent-soft" : "border-border-strong/50 bg-bg hover:border-accent/50",
       )}
     >
       {!compact && (
-        <span className="inline-flex size-12 items-center justify-center rounded-lg bg-surface text-fg-muted shadow-sm ring-1 ring-border">
-          <FileUp aria-hidden size={22} strokeWidth={1.75} />
+        <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
+          <FileUp aria-hidden size={26} strokeWidth={1.75} />
         </span>
       )}
       <div className={cn("min-w-0", compact && "sm:flex-1")}>
-        <p className="font-medium text-fg">{title}</p>
+        <p className={cn("font-medium text-fg", !compact && "text-lg")}>{title}</p>
         <p className="mt-1 text-sm text-fg-muted">{hint}</p>
       </div>
-      <Button variant={compact ? "secondary" : "primary"} icon={FileUp} onClick={() => inputRef.current?.click()}>
+      <Button
+        variant={compact ? "secondary" : "accent"}
+        size={compact ? "md" : "lg"}
+        icon={FileUp}
+        className={compact ? undefined : "min-w-56 rounded-lg shadow-md"}
+        onClick={() => inputRef.current?.click()}
+      >
         {multiple ? "Choose files" : "Choose file"}
       </Button>
       <input

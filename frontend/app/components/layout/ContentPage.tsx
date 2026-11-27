@@ -19,10 +19,10 @@ export function ContentPage({
 }) {
   return (
     <article>
-      <header className="border-b border-border bg-surface">
+      <header className="border-b border-border bg-wash">
         <Container className="pt-6 pb-10 sm:pt-8 sm:pb-14">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: title, path }]} />
-          <h1 className="mt-5 text-h1 font-semibold text-fg">{title}</h1>
+          <h1 className="mt-5 text-h1 font-bold text-fg">{title}</h1>
           <div className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-muted">{intro}</div>
           {notice && (
             <div className="mt-6 max-w-2xl rounded-lg border border-warning/40 bg-warning-soft px-4 py-3 text-sm text-fg">

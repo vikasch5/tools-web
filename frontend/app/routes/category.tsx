@@ -1,10 +1,11 @@
 import { Link, data } from "react-router";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Route } from "./+types/category";
 import { Container } from "~/components/layout/Container";
 import { Breadcrumbs } from "~/components/layout/Breadcrumbs";
 import { AdSlot } from "~/components/layout/AdSlot";
-import { CategoryIcon } from "~/components/ui/CategoryIcon";
+import { CategoryIcon, hueVar } from "~/components/ui/CategoryIcon";
+import { ToolCard } from "~/components/tool/ToolCard";
 import { categories, categoryPath } from "~/data/categories";
 import { searchableTools, toolPath, toolVariants, toolsInCategory } from "~/data/tools";
 import { categoryContent } from "~/data/category-content";
@@ -79,51 +80,41 @@ export function meta({ loaderData }: Route.MetaArgs) {
 export default function CategoryPage({ loaderData }: Route.ComponentProps) {
   const { category, live, soon, pages, content } = loaderData;
   const icon = categories.find((c) => c.slug === category.slug);
+  const washStyle = icon
+    ? ({ "--wash": hueVar[icon.hue], "--wash-2": hueVar[icon.hue] } as React.CSSProperties)
+    : undefined;
 
   return (
     <>
-      <header className="border-b border-border bg-surface">
-        <Container className="pt-6 pb-10 sm:pt-8 sm:pb-14">
+      <header className="border-b border-border bg-wash" style={washStyle}>
+        <Container className="pt-5 pb-12 sm:pt-6 sm:pb-16">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },
               { name: category.name, path: categoryPath(category.slug) },
             ]}
           />
-          <div className="mt-8 flex items-center gap-4">
-            {icon && <CategoryIcon category={icon} size="lg" />}
-            <h1 className="text-h1 font-semibold text-fg">{category.name}</h1>
+          <div className="mx-auto mt-8 max-w-2xl text-center">
+            {icon && <CategoryIcon category={icon} tone="solid" size="xl" />}
+            <h1 className="mt-5 text-hero font-bold text-fg">{category.name}</h1>
+            <p className="mt-4 text-lg leading-relaxed text-fg-muted">{category.description}</p>
+            <p className="mt-4 text-sm font-medium text-fg-subtle">
+              {live.length} free {live.length === 1 ? "tool" : "tools"} · No sign-up · Runs in your browser
+            </p>
           </div>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-muted">{category.description}</p>
         </Container>
       </header>
 
       <Container className="py-12 sm:py-16">
         {live.length > 0 ? (
           <section aria-labelledby="live-title">
-            <h2 id="live-title" className="font-sans text-sm font-medium text-fg-muted">
-              {live.length} {live.length === 1 ? "tool" : "tools"}
+            <h2 id="live-title" className="sr-only">
+              {category.name}
             </h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {live.map((tool) => (
                 <li key={tool.slug}>
-                  <Link
-                    to={toolPath(tool)}
-                    className="group flex h-full items-start justify-between gap-4 rounded-lg border border-border bg-surface p-4 transition-colors hover:border-accent/60 sm:p-5"
-                  >
-                    <span>
-                      <span className="block font-medium text-fg group-hover:text-accent-fg">
-                        {tool.name}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-fg-muted">{tool.description}</span>
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden
-                      size={18}
-                      strokeWidth={1.5}
-                      className="shrink-0 text-fg-subtle transition-colors group-hover:text-accent-fg"
-                    />
-                  </Link>
+                  <ToolCard tool={tool} />
                 </li>
               ))}
             </ul>
